@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Waroeng Lesehan Serayu</title>
+<link rel="icon" type="image/jpeg" href="https://i.imgur.com/v7fEP02.jpeg">
+<meta property="og:title" content="Waroeng Lesehan Serayu">
+<meta property="og:image" content="https://i.imgur.com/v7fEP02.jpeg">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display..." rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5EDD8;
+    --warm: #E8D5B0;
+    --brown: #5C3D1E;
+    --dark-brown: #3A2010;
+    --orange: #D41A;
+    --red: #C0392B;
+    --gold: #C9922A;
+    --text: #2C1A0E;
+    --light-text: #7A5C3A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--dark-brown);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 40px 20px;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 110%, rgba(212,98,26,0.35) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 20%, rgba(201,146,42,0.2) 0%, transparent 60%);
+  }
+
+  .chili-deco {
+    position: absolute;
+    font-size: 120px;
+    opacity: 0.07;
+    user-select: none;
+  }
+  .chili-deco.tl { top: -20px; left: -20px; transform: rotate(-30deg); }
+  .chili-deco.br { bottom: -30px; right: -10px; transform: rotate(150deg); }
+  .chili-deco.tr { top: 10px; right: 30px; transform: rotate(20deg); font-size: 80px; opacity: 0.05; }
+
+  .badge {
+    display: inline-block;
+    background: var(--orange);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 12vw, 96px);
+    font-weight: 900;
+    color: var(--cream);
+    text-align: center;
+    line-height: 0.9;
+    letter-spacing: -2px;
+    animation: fadeUp 0.7s ease 0.1s both;
+  }
+
+  .hero h1 span {
+    display: block;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 0.55em;
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+  }
+
+  .hero-tagline {
+    color: rgba(245,237,216,0.65);
+    font-size: 15px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    margin-top: 20px;
+    text-transform: uppercase;
+    animation: fadeUp 0.7s ease 0.2s both;
+  }
+
+  .hero-divider {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 24px auto;
+    animation: fadeUp 0.7s ease 0.25s both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 10px;
+    animation: fadeUp 0.7s ease 0.3s both;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: 100px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+
+  .btn-primary {
+    background: var(--orange);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(212,98,26,0.4);
+  }
+  .btn-primary:hover { box-shadow: 0 12px 32px rgba(212,98,26,0.55); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--cream);
+    border: 1.5px solid rgba(245,237,216,0.35);
+  }
+  .btn-outline:hover { background: rgba(245,237,216,0.08); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(245,237,216,0.4);
+    font-size: 12px;
+    letter-spacing: 2px;
+    animation: bounce 2s ease infinite;
+  }
+
+  /* ── FEATURES STRIP ── */
+  .features-strip {
+    background: var(--orange);
+    padding: 18px 20px;
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    overflow: hidden;
+  }
+  .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .feature-item .icon { font-size: 18px; }
+
+  /* ── SECTION BASE ── */
+  section { padding: 80px 20px; }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 900;
+    color: var(--dark-brown);
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    background: var(--cream);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  @media (max-width: 680px) {
+    .about-grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+
+  .about-text p {
+    color: var(--light-text);
+    line-height: 1.8;
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+
+  .about-visual {
+    background: var(--dark-brown);
+    border-radius: 20px;
+    padding: 40px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-visual::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at bottom, rgba(212,98,26,0.3) 0%, transparent 70%);
+  }
+
+  .about-visual .big-emoji {
+    font-size: 80px;
+    display: block;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .about-visual h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--cream);
+    font-size: 22px;
+    margin-bottom: 8px;
+    position: relative;
+  }
+
+  .about-visual p {
+    color: rgba(245,237,216,0.6);
+    font-size: 13px;
+    position: relative;
+  }
+
+  .info-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .chip {
+    background: var(--warm);
+    border: 1.5px solid rgba(92,61,30,0.12);
+    padding: 8px 16px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--brown);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ── MENU ── */
+  .menu-section {
+    background: var(--dark-brown);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .menu-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 50% at 50% 100%, rgba(212,98,26,0.2) 0%, transparent 70%);
+  }
+
+  .menu-section .section-label { color: var(--gold); }
+  .menu-section .section-title { color: var(--cream); }
+
+  .menu-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+
+  .tab-btn {
+    padding: 8px 20px;
+    border-radius: 100px;
+    border: 1.5px solid rgba(245,237,216,0.2);
+    background: transparent;
+    color: rgba(245,237,216,0.6);
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: #fff;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .menu-card {
+    background: rgba(245,237,216,0.06);
+    border: 1px solid rgba(245,237,216,0.1);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .menu-card:hover {
+    background: rgba(245,237,216,0.1);
+    transform: translateY(-2px);
+  }
+
+  .menu-card-name {
+    color: var(--cream);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .menu-card-price {
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* ── GALLERY ── */
+  .gallery-section { background: var(--cream); }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 200px 200px;
+    gap: 12px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 40px;
+  }
+
+  @media (max-width: 600px) {
+    .gallery-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto;
+    }
+    .gallery-item:first-child { grid-column: 1 / -1; }
+  }
+
+  .gallery-item {
+    background: var(--warm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gallery-item:first-child { grid-row: 1 / 3; }
+
+  .gallery-item .overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(58,32,16,0.7) 0%, transparent 50%);
+    display: flex;
+    align-items: flex-end;
+    padding: 16px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .gallery-item:hover .overlay { opacity: 1; }
+  .gallery-item .overlay span { color: #fff; font-size: 13px; font-weight: 600; }
+
+  /* ── ORDER CTA ── */
+  .order-section {
+    background: var(--orange);
+    text-align: center;
+    padding: 80px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .order-section::before {
+    content: '🌶️';
+    position: absolute;
+    font-size: 200px;
+    opacity: 0.08;
+    top: -40px; left: -40px;
+    transform: rotate(-20deg);
+  }
+
+  .order-section::after {
+    content: '🍵';
+    position: absolute;
+    font-size: 160px;
+    opacity: 0.08;
+    bottom: -30px; right: -20px;
+    transform: rotate(20deg);
+  }
+
+  .order-section .section-label { color: rgba(255,255,255,0.7); }
+  .order-section .section-title { color: #fff; }
+
+  .order-section p {
+    color: rgba(255,255,255,0.8);
+    font-size: 15px;
+    margin-bottom: 32px;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .btn-wa {
+    background: #25D366;
+    color: #fff;
+    font-size: 16px;
+    padding: 18px 40px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+  }
+
+  .btn-wa:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.35); }
+
+  /* ── INFO ── */
+  .info-section {
+    background: var(--dark-brown);
+    padding: 60px 20px;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 32px;
+  }
+
+  .info-block h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
+  .info-block p, .info-block a {
+    color: rgba(245,237,216,0.65);
+    font-size: 14px;
+    line-height: 1.8;
+    text-decoration: none;
+  }
+
+  .info-block a:hover { color: var(--cream); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #1A0D05;
+    text-align: center;
+    padding: 24px 20px;
+    color: rgba(245,237,216,0.3);
+    font-size: 13px;
+  }
+
+  footer span { color: var(--orange); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-8px); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(30,15,5,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(245,237,216,0.08);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--cream);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--gold); font-style: italic; }
+
+  .nav-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+  }
+
+  @media (max-width: 600px) { .nav-links { display: none; } }
+
+  .nav-links a {
+    color: rgba(245,237,216,0.6);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--cream); }
+
+  .menu-panel { display: none; }
+
+  /* ── TAB CONTENT ── */
+  .tab-content { display: none; }
+  .tab-content.active { display: grid; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Serayu <span>Lesehan</span></a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#tentang">Tentang</a></li>
+    <li><a href="#lokasi">Lokasi</a></li>
+    <li><a href="#order" style="color:var(--gold)">Order Sekarang</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="chili-deco tl">🌶️</div>
+  <div class="chili-deco br">🌶️</div>
+  <div class="chili-deco tr">☕</div>
+
+  <div class="badge">Waroeng Lesehan · Bintan · Tanjung Uban</div>
+  <h1>
+    <span>Waroeng Lesehan</span>
+    SERAYU
+  </h1>
+  <p class="hero-tagline">Nyaman · Murah · Halal · Cozy</p>
+  <div class="hero-divider"></div>
+  <div class="hero-cta">
+    <a href="#menu" class="btn btn-primary">🍜 Lihat Menu</a>
+    <a href="#order" class="btn btn-outline">📍 Cara Order</a>
+  </div>
+
+  <div class="scroll-hint">↓ SCROLL</div>
+</div>
+
+<!-- FEATURES STRIP -->
+<div class="features-strip">
+  <div class="feature-item"><span class="icon"></span> Halal</div>
+  <div class="feature-item"><span class="icon"></span> Outdoor Lesehan</div>
+  <div class="feature-item"><span class="icon"></span> Parkir Gratis</div>
+  <div class="feature-item"><span class="icon"></span> Family Friendly</div>
+  <div class="feature-item"><span class="icon"></span></div>
+</div>
+
+<!-- TENTANG -->
+<section class="about" id="tentang">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="section-label">Tentang Kami</p>
+        <h2 class="section-title">Tempat Nongkrong<br><em>Favorit Keluarga</em></h2>
+        <p>hadir dengan suasana santai dan nyaman, cocok buat ngobrol bareng keluarga, teman, atau sekedar menikmati secangkir kopi hangat.</p>
+        <p>Harga terjangkau, menu lengkap dari kopi, teh, jus buah segar, hingga milkshake — semuanya tersedia untuk menemani momen kamu.</p>
+        <div class="info-chips">
+          <div class="chip">☕ Great Coffee</div>
+          <div class="chip">🍵 Tea Selection</div>
+          <div class="chip">🍨 Dessert</div>
+          <div class="chip">🌙 Buka Malam</div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <span class="big-emoji">🫖</span>
+        <h3>Lesehan Serayu</h3>
+        <p>Casual · Cozy · Quiet · Trendy</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="container" style="position:relative">
+    <p class="section-label">Daftar Menu</p>
+    <h2 class="section-title">Aneka <em>Minuman</em><br>Pilihan Kami</h2>
+
+    <div class="menu-tabs">
+      <button class="tab-btn active" onclick="showTab('kopi',this)">☕ Kopi & Teh</button>
+      <button class="tab-btn" onclick="showTab('jus',this)">🍊 Jus Buah</button>
+      <button class="tab-btn" onclick="showTab('float',this)">🧋 Float & Squash</button>
+      <button class="tab-btn" onclick="showTab('shake',this)">🥤 Milkshake</button>
+    </div>
+
+    <div class="tab-content menu-grid active" id="tab-kopi">
+      <div class="menu-card"><span class="menu-card-name">Kopi O Cangkir</span><span class="menu-card-price">Rp 6.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Kopi O Gelas</span><span class="menu-card-price">Rp 8.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Kopi Dingin</span><span class="menu-card-price">Rp 10.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Kopi Susu Cangkir</span><span class="menu-card-price">Rp 8.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Kopi Susu Gelas</span><span class="menu-card-price">Rp 12.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Kopi Susu Dingin</span><span class="menu-card-price">Rp 14.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Kopi Ginseng</span><span class="menu-card-price">Rp 8.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Kopi Ginseng Dingin</span><span class="menu-card-price">Rp 12.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Cappucino Panas</span><span class="menu-card-price">Rp 10.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Cappucino Dingin</span><span class="menu-card-price">Rp 12.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Teh O Cangkir</span><span class="menu-card-price">Rp 4.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Teh O Gelas</span><span class="menu-card-price">Rp 5.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Teh Obeng</span><span class="menu-card-price">Rp 6.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Teh Tarik Panas</span><span class="menu-card-price">Rp 10.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Teh Tarik Dingin</span><span class="menu-card-price">Rp 12.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Jahe Panas</span><span class="menu-card-price">Rp 7.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Milo Cangkir Panas</span><span class="menu-card-price">Rp 8.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Milo Gelas Panas</span><span class="menu-card-price">Rp 12.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Milo Dingin</span><span class="menu-card-price">Rp 14.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Lemon Tea Panas</span><span class="menu-card-price">Rp 8.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Lemon Tea Dingin</span><span class="menu-card-price">Rp 12.000</span></div>
+    </div>
+
+    <div class="tab-content menu-grid" id="tab-jus">
+      <div class="menu-card"><span class="menu-card-name">Jus Buah Naga</span><span class="menu-card-price">Rp 18.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Jus Alpukat</span><span class="menu-card-price">Rp 16.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Jus Mangga</span><span class="menu-card-price">Rp 16.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Jus Apel Hijau</span><span class="menu-card-price">Rp 15.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Jus Orange</span><span class="menu-card-price">Rp 15.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Jus Semangka</span><span class="menu-card-price">Rp 15.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Jus Melon</span><span class="menu-card-price">Rp 14.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Jus Wortel</span><span class="menu-card-price">Rp 14.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Jus Tomat</span><span class="menu-card-price">Rp 14.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Jus Nanas</span><span class="menu-card-price">Rp 14.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Jus Timun</span><span class="menu-card-price">Rp 14.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Jus Alpukat Float</span><span class="menu-card-price">Rp 22.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Jus Mangga Float</span><span class="menu-card-price">Rp 22.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Jus Buah Naga Float</span><span class="menu-card-price">Rp 25.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Jeruk Peras Panas</span><span class="menu-card-price">Rp 10.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Jeruk Peras Dingin</span><span class="menu-card-price">Rp 14.000</span></div>
+    </div>
+
+    <div class="tab-content menu-grid" id="tab-float">
+      <div class="menu-card"><span class="menu-card-name">Cappucino Float</span><span class="menu-card-price">Rp 18.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Milo Float</span><span class="menu-card-price">Rp 20.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Mocca Float</span><span class="menu-card-price">Rp 18.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Blue Float</span><span class="menu-card-price">Rp 16.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Cake Float</span><span class="menu-card-price">Rp 16.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Fanta Float</span><span class="menu-card-price">Rp 16.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Lyche Float</span><span class="menu-card-price">Rp 16.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Lime Squash</span><span class="menu-card-price">Rp 14.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Strawberry Squash</span><span class="menu-card-price">Rp 14.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Mango Squash</span><span class="menu-card-price">Rp 14.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Lyce Squash</span><span class="menu-card-price">Rp 14.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Orange Squash</span><span class="menu-card-price">Rp 14.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Fruit Punch Squash</span><span class="menu-card-price">Rp 14.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Soda Susu</span><span class="menu-card-price">Rp 15.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Panta Susu</span><span class="menu-card-price">Rp 15.000</span></div>
+    </div>
+
+    <div class="tab-content menu-grid" id="tab-shake">
+      <div class="menu-card"><span class="menu-card-name">Milk Shake Chocolate</span><span class="menu-card-price">Rp 16.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Milk Shake Strawberry</span><span class="menu-card-price">Rp 16.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Milk Shake Vanilla</span><span class="menu-card-price">Rp 16.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Chocolate Choco Cream</span><span class="menu-card-price">Rp 18.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Strawberry Choco Cream</span><span class="menu-card-price">Rp 18.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Vanilla Choco Cream</span><span class="menu-card-price">Rp 18.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Coffemix Panas</span><span class="menu-card-price">Rp 7.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Coffemix Dingin</span><span class="menu-card-price">Rp 12.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Sirup Panas</span><span class="menu-card-price">Rp 6.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Sirup Dingin</span><span class="menu-card-price">Rp 8.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Es Kosong</span><span class="menu-card-price">Rp 2.000</span></div>
+      <div class="menu-card"><span class="menu-card-name">Extra Joss Susu</span><span class="menu-card-price">Rp 10.000</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER CTA -->
+<section class="order-section" id="order">
+  <div class="container">
+    <p class="section-label">Pesan Sekarang</p>
+    <h2 class="section-title">Mau Order?<br><em>Gampang Banget!</em></h2>
+    <p>Hubungi kami lewat WhatsApp untuk order takeaway, atau reservasi meja. Kami siap melayani!</p>
+    <a href="https://wa.me/6285185735159?text=Halo%20Waroeng%20Lesehan%20Serayu%2C%20saya%20mau%20order..." class="btn btn-wa">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chat di WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- INFO / LOKASI -->
+<section class="info-section" id="lokasi">
+  <div class="container">
+    <div class="info-grid">
+      <div class="info-block">
+        <h4>📍 Lokasi</h4>
+        <p>Tanjung uban, Bintan, Kepulauan Riau<br>Indonesia</p>
+        <br>
+        <a href="https://maps.google.com" target="_blank">Buka di Google Maps →</a>
+      </div>
+      <div class="info-block">
+        <h4>🕐 Jam Buka</h4>
+        <p>Senin – Minggu<br>Pagi hingga Malam<br>(Cek Google Maps)</p>
+      </div>
+      <div class="info-block">
+        <h4>💳 Pembayaran</h4>
+        <p>Cash Only<br><br>Parkir gratis tersedia</p>
+      </div>
+      <div class="info-block">
+        <h4>✨ Fasilitas</h4>
+        <p>Outdoor Lesehan<br>Toilet<br>Dine-in & Takeaway<br>Delivery tersedia</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><span>Waroeng Lesehan Serayu</span> · Bintan · Harga Murah Tapi Rasa Tetep Terjaga</p>
+</footer>
+
+<script>
+function showTab(name, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+
+</body>
+</html>
